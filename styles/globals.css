@@ -1,0 +1,163 @@
+/*
+ * globals.css
+ * ─────────────────────────────────────────────────────────────
+ * Global styles for SimShot Photography.
+ * Organised into sections:
+ *   1.  Design tokens (CSS variables)
+ *   2.  Reset & base
+ *   3.  Custom cursor (desktop only)
+ *   4.  Scroll reveal animations
+ *   5.  Hero animations
+ *   6.  Navigation
+ *   7.  Gallery
+ *   8.  Service cards
+ *   9.  Mobile menu & hamburger
+ *   10. Form inputs
+ *   11. Utility classes
+ * ─────────────────────────────────────────────────────────────
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap');
+
+/* ── 1. Design Tokens ──────────────────────────────────────── */
+:root {
+  --black:      #0a0908;
+  --charcoal:   #121210;
+  --ivory:      #f0ebe3;
+  --cream:      #e8e0d5;
+  --gold:       #c9a96e;
+  --gold-light: #e0c88a;
+  --muted:      #8a8278;
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'Jost', sans-serif;
+  --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── 2. Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  { background: var(--black); color: var(--ivory); font-family: var(--sans); overflow-x: hidden; }
+img   { display: block; max-width: 100%; }
+
+/* ── 3. Custom Cursor (desktop / fine pointer only) ────────── */
+/* Hidden on touch devices. The dot follows the mouse directly;
+   the ring lags behind via a requestAnimationFrame lerp in Cursor.js */
+@media (pointer: fine) {
+  body { cursor: none; }
+
+  .cursor-dot {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201, 169, 110, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.15s, height 0.15s, border-color 0.15s;
+  }
+
+  /* Enlarged ring when hovering over interactive elements */
+  .cursor-ring.is-hovered {
+    width: 60px;
+    height: 60px;
+    border-color: var(--gold);
+  }
+}
+
+/* ── 4. Scroll Reveal ──────────────────────────────────────── */
+/* Elements start invisible and slide up into view.
+   IntersectionObserver in each component adds .is-visible
+   when the element enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+.reveal.is-visible       { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.30s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+
+/* ── 5. Hero Animations ────────────────────────────────────── */
+@keyframes heroZoom    { to { transform: scale(1); } }
+@keyframes fadeUp      { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes scrollPulse { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.4; transform: scaleY(0.6); } }
+
+/* Background image slowly zooms out on load */
+.hero-bg-img  { transform: scale(1.08); animation: heroZoom 14s ease-out forwards; }
+
+/* Text elements stagger in sequentially */
+.hero-eyebrow { animation: fadeUp 1s 0.8s  both; }
+.hero-title   { animation: fadeUp 1s 1.1s  both; }
+.hero-sub     { animation: fadeUp 1s 1.4s  both; }
+.hero-scroll  { animation: fadeUp 1s 2.0s  both; }
+.scroll-line  { animation: scrollPulse 2s ease-in-out infinite; }
+
+/* ── 6. Navigation ─────────────────────────────────────────── */
+/* Gold underline slides in on hover */
+.nav-link { position: relative; padding-bottom: 4px; transition: color 0.3s; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.3s; }
+.nav-link:hover { color: var(--gold) !important; }
+.nav-link:hover::after { width: 100%; }
+
+/* ── 7. Gallery ────────────────────────────────────────────── */
+/* Image scales up + dark gradient + label slides up on hover */
+.gallery-item { position: relative; overflow: hidden; cursor: pointer; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.gallery-item:hover img { transform: scale(1.07); }
+.gallery-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,9,8,0.8) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s; }
+.gallery-item:hover::after { opacity: 1; }
+
+.gallery-label {
+  position: absolute; bottom: 1rem; left: 1rem; z-index: 2;
+  opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s;
+  font-family: var(--sans); font-weight: 200; font-size: 0.68rem;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+}
+.gallery-item:hover .gallery-label { opacity: 1; transform: none; }
+
+/* ── 8. Service Cards ──────────────────────────────────────── */
+/* Subtle gold shimmer appears on hover via a pseudo-element */
+.service-card { position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.07); transition: border-color 0.4s; }
+.service-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(201,169,110,0.07), transparent); opacity: 0; transition: opacity 0.4s; }
+.service-card:hover { border-color: rgba(201,169,110,0.3); }
+.service-card:hover::before { opacity: 1; }
+
+/* ── 9. Mobile Menu & Hamburger ────────────────────────────── */
+/* Full-screen overlay menu for mobile viewports */
+.mobile-menu { position: fixed; inset: 0; background: var(--black); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+.mobile-menu-link { font-family: var(--serif); font-weight: 300; font-size: 2.8rem; color: var(--ivory); text-decoration: none; transition: color 0.3s; }
+.mobile-menu-link:hover { color: var(--gold); }
+
+/* Three-line hamburger that animates into an X when open */
+.hamburger { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 4px; z-index: 300; position: relative; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--cream); transition: transform 0.3s, opacity 0.3s; }
+.hamburger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg);  }
+.hamburger.is-open span:nth-child(2) { opacity: 0; }
+.hamburger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── 10. Form Inputs ───────────────────────────────────────── */
+input, textarea { -webkit-appearance: none; appearance: none; }
+input:focus, textarea:focus { border-bottom-color: var(--gold) !important; outline: none; }
+
+/* ── 11. Utility Classes ───────────────────────────────────── */
+/* Reusable typography and interaction helpers */
+.section-label   { font-family: var(--sans); font-weight: 200; font-size: 0.65rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: block; }
+.section-heading { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.05; }
+.heading-accent  { font-style: italic; color: var(--gold-light); }
+.footer-link     { transition: color 0.3s; }
+.footer-link:hover { color: var(--gold) !important; }
+.btn-primary:hover { background: var(--gold-light) !important; }
