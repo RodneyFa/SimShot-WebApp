@@ -105,8 +105,7 @@ export const FOOTER = {
   // copyright: '© 2025 SimShot Photography. All rights reserved.',
   logo:      '/images/SimShot_logo.jpg',
   socials: [
-    { label: 'Instagram', href: '#' },
-    { label: 'Facebook',  href: '#' },
-    { label: 'Pinterest', href: '#' },
+    { label: 'Instagram', href: 'https://www.instagram.com/sim_shot' },
+    { label: 'TikTok',  href: 'https://www.tiktok.com/@sim_shot' },
   ],
 }

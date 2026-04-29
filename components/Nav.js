@@ -101,28 +101,31 @@ export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
           </ul>
         )}
 
-        {/* Desktop: Book Now CTA */}
+       {/* Desktop: Book Now CTA */}
         {!isMobile && (
-          <button
-            className="btn-primary"
+          <a
+            href="#contact"
+            className ="btn-primary"
             onMouseEnter={onHoverOn}
             onMouseLeave={onHoverOff}
             style={{
-              fontFamily:    'var(--sans)',
-              fontWeight:    300,
-              fontSize:      '0.75rem',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              color:         'var(--gold)',
-              border:        '1px solid rgba(201,169,110,0.5)',
-              padding:       '0.7rem 1.8rem',
-              background:    'none',
-              cursor:        'pointer',
-              transition:    'all 0.3s',
+              fontFamily:     'var(--sans)',
+              fontWeight:     300,
+              fontSize:       '0.75rem',
+              letterSpacing:  '0.2em',
+              textTransform:  'uppercase',
+              color:          'var(--gold)',
+              border:         '1px solid rgba(201,169,110,0.5)',
+              padding:        '0.7rem 1.8rem',
+              background:     'none',
+              cursor:         'pointer',
+              transition:     'all 0.3s',
+              textDecoration: 'none',
+              display:        'inline-block',
             }}
           >
             Book Now
-          </button>
+          </a>
         )}
 
         {/* Mobile: hamburger icon */}
