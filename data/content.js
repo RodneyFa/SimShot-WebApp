@@ -102,7 +102,7 @@ export const CONTACT = {
 
 // ── Footer ───────────────────────────────────────────────────
 export const FOOTER = {
-  // copyright: '© 2025 SimShot Photography. All rights reserved.',
+   copyright: '© 2025 SimShot Photography. All rights reserved.',
   logo:      '/images/SimShot_logo.jpg',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/sim_shot' },
