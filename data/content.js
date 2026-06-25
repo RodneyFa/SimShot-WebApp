@@ -64,19 +64,19 @@ export const SERVICES = [
     num:   '01',
     name:  'The Essentials',
     desc:  '6 hours of coverage, one photographer, fully edited digital gallery of 400+ images, online delivery within 4 weeks.',
-    price: 'From £1,200',
+    price: 'From £599',
   },
   {
     num:   '02',
     name:  'The Signature',
-    desc:  'Full day coverage up to 10 hours, two photographers, engagement session, 700+ edited images, premium USB delivery.',
-    price: 'From £2,800',
+    desc:  'Full day coverage up to 10 hours, engagement & bridal sessions,  700+ edited images, premium USB delivery.',
+    price: 'From £899',
   },
   {
     num:   '03',
     name:  'The Bespoke',
-    desc:  'Unlimited coverage, second shooter, engagement & bridal sessions, fine art prints, luxury album, and international travel.',
-    price: 'From £4,500',
+    desc:  'Unlimited coverage, second shooter, engagement & bridal sessions, fine art prints, luxury album',
+    price: 'From £1,500',
   },
 ]
 
