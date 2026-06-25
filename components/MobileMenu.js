@@ -1,36 +1,91 @@
-/**
- * MobileMenu.js
- * ─────────────────────────────────────────────────────────────
- * Full-screen overlay navigation for mobile viewports.
- * Rendered by Nav.js when the hamburger is tapped.
- *
- * Props:
- *  • onClose    (fn) — closes the menu (passed to each link's onClick)
- *  • onHoverOn  (fn) — cursor ring hover state
- *  • onHoverOff (fn) — cursor ring hover state
- * ─────────────────────────────────────────────────────────────
- */
-
+import { useState } from 'react'
 import { NAV_LINKS } from '../data/content'
 
 export default function MobileMenu({ onClose, onHoverOn, onHoverOff }) {
+  const [expanded, setExpanded] = useState(null)
+
+  const toggle = (label) =>
+    setExpanded((prev) => (prev === label ? null : label))
+
   return (
     <div className="mobile-menu">
-      {/* Section links */}
-      {NAV_LINKS.map((link) => (
-        <a
-          key={link}
-          href={`#${link.toLowerCase()}`}
-          className="mobile-menu-link"
-          onClick={onClose}
-        >
-          {link}
-        </a>
-      ))}
+      {NAV_LINKS.map((link) =>
+        link.children ? (
+          <div key={link.label} style={{ width: '100%', textAlign: 'center' }}>
+            {/* Parent — tapping toggles children */}
+            <button
+              onClick={() => toggle(link.label)}
+              className="mobile-menu-link"
+              style={{
+                background:    'none',
+                border:        'none',
+                cursor:        'pointer',
+                width:         '100%',
+                display:       'flex',
+                alignItems:    'center',
+                justifyContent:'center',
+                gap:           '0.5rem',
+              }}
+            >
+              {link.label}
+              <span style={{
+                display:      'inline-block',
+                fontSize:     '0.6rem',
+                color:        'var(--gold)',
+                transform:    expanded === link.label ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition:   'transform 0.3s',
+                marginTop:    '2px',
+              }}>
+                ▼
+              </span>
+            </button>
 
-      {/* Book Now CTA — styled differently from the section links */}
+            {/* Children */}
+            {expanded === link.label && (
+              <div style={{
+                display:       'flex',
+                flexDirection: 'column',
+                alignItems:    'center',
+                gap:           '0.25rem',
+                marginBottom:  '0.5rem',
+              }}>
+                {link.children.map((child) => (
+                  <a
+                    key={child.label}
+                    href={child.href}
+                    onClick={onClose}
+                    style={{
+                      fontFamily:    'var(--sans)',
+                      fontWeight:    300,
+                      fontSize:      '0.8rem',
+                      letterSpacing: '0.2em',
+                      textTransform: 'uppercase',
+                      color:         'rgba(245,238,224,0.6)',
+                      textDecoration:'none',
+                      padding:       '0.4rem 0',
+                    }}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <a
+            key={link.label}
+            href={link.href}
+            className="mobile-menu-link"
+            onClick={onClose}
+          >
+            {link.label}
+          </a>
+        )
+      )}
+
+      {/* Book Now CTA */}
       <a
-        href="#contact"
+        href="/#contact"
         onClick={onClose}
         onMouseEnter={onHoverOn}
         onMouseLeave={onHoverOff}

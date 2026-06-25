@@ -8,7 +8,26 @@
  */
 
 // ── Navigation ───────────────────────────────────────────────
-export const NAV_LINKS = ['About', 'Gallery', 'Services', 'Contact']
+export const NAV_LINKS = [
+  { label: 'About', href: '/#about' },
+  {
+    label: 'Weddings',
+    href:  '/#gallery',
+    children: [
+      { label: 'Gallery',  href: '/#gallery'  },
+      { label: 'Services', href: '/#services' },
+    ],
+  },
+  {
+    label: 'Graduations',
+    href:  '/graduations',
+    children: [
+      { label: 'Testimonials', href: '/graduations#gallery'  },
+      { label: 'Services',     href: '/graduations#services' },
+    ],
+  },
+  { label: 'Contact', href: '/#contact' },
+]
 
 // ── Hero ─────────────────────────────────────────────────────
 export const HERO = {
@@ -99,6 +118,34 @@ export const CONTACT = {
   ],
   formFields: ['Your Name', 'Email Address', 'Wedding Date'],
 }
+
+// ── Graduations Testimonials ─────────────────────────────
+export const GRADUATIONS_TESTIMONIALS = [
+  {
+    name:   'Ayakan',
+    quote:  'I booked SimShot Photography for my graduation portraits, and I couldn\'t be happier with the entire experience. SimShot was highly professional. He arrived on time, fully prepared, and equipped with high-end gear. He made the session very comfortable and guided me through poses effortlessly. The photos turned out stunning and were delivered within just a few days. I would 100% recommend SimShot Photography and will definitely be booking again in the future.',
+    photos: [
+      '/images/Graduations/Ayakan/A+C-5.webp',
+      '/images/Graduations/Ayakan/A+C-6.webp',
+      '/images/Graduations/Ayakan/A+C-7.webp',
+      '/images/Graduations/Ayakan/A+C-12.webp',
+    ],
+  },
+  {
+    name:   'Chidera',
+    quote:  'Working with SimShot Photography was a great experience. During the entire session, I enjoyed a high level of professionalism, good communication with the entire team, attention to detail, and high-quality pictures which created wonderful memories. I was comfortable and enjoyed working with SimShot Photography — they truly provided me with great memories. Highly recommended.',
+    photos: [
+      '/images/Graduations/Chidera/A+C-1.webp',
+      '/images/Graduations/Chidera/A+C-2.webp',
+      '/images/Graduations/Chidera/A+C-3.webp',
+      '/images/Graduations/Chidera/A+C-4.webp',
+      '/images/Graduations/Chidera/A+C-8.webp',
+      '/images/Graduations/Chidera/A+C-9.webp',
+      '/images/Graduations/Chidera/A+C-10.webp',
+      '/images/Graduations/Chidera/A+C-11.webp',
+    ],
+  },
+]
 
 // ── Footer ───────────────────────────────────────────────────
 export const FOOTER = {

@@ -1,38 +1,18 @@
-/**
- * Nav.js
- * ─────────────────────────────────────────────────────────────
- * Fixed top navigation bar.
- *
- * Behaviour:
- *  • Transparent on load; gains a frosted-glass background after
- *    the user scrolls 60px down.
- *  • Desktop: shows inline links + "Book Now" CTA button.
- *  • Mobile (<768px): shows a hamburger icon that opens a
- *    full-screen overlay menu (MobileMenu component).
- *
- * Props:
- *  • isMobile  (bool) — switches between desktop/mobile layouts
- *  • onHoverOn  (fn)  — signals parent to enlarge the cursor ring
- *  • onHoverOff (fn)  — signals parent to shrink the cursor ring
- * ─────────────────────────────────────────────────────────────
- */
-
 import { useState, useEffect } from 'react'
 import { NAV_LINKS, FOOTER }   from '../data/content'
 import MobileMenu              from './MobileMenu'
 
 export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
-  const [scrolled,  setScrolled]  = useState(false)
-  const [menuOpen,  setMenuOpen]  = useState(false)
+  const [scrolled,     setScrolled]     = useState(false)
+  const [menuOpen,     setMenuOpen]     = useState(false)
+  const [hoveredLink,  setHoveredLink]  = useState(null)
 
-  // Add frosted-glass background after scrolling 60px
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Prevent body scrolling while mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
   }, [menuOpen])
@@ -41,9 +21,22 @@ export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
     ? (scrolled ? '1rem 1.5rem' : '1.4rem 1.5rem')
     : (scrolled ? '1.2rem 4rem' : '2rem 4rem')
 
+  const linkStyle = {
+    color:          'var(--cream)',
+    textDecoration: 'none',
+    fontFamily:     'var(--sans)',
+    fontWeight:     300,
+    fontSize:       '0.78rem',
+    letterSpacing:  '0.2em',
+    textTransform:  'uppercase',
+    cursor:         'pointer',
+    background:     'none',
+    border:         'none',
+    padding:        0,
+  }
+
   return (
     <>
-      {/* Full-screen mobile menu overlay */}
       {menuOpen && (
         <MobileMenu
           onClose={() => setMenuOpen(false)}
@@ -76,36 +69,71 @@ export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
 
         {/* Desktop: inline links */}
         {!isMobile && (
-          <ul style={{ display: 'flex', gap: '3rem', listStyle: 'none' }}>
+          <ul style={{ display: 'flex', gap: '3rem', listStyle: 'none', margin: 0, padding: 0 }}>
             {NAV_LINKS.map((link) => (
-              <li key={link}>
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  className="nav-link"
-                  onMouseEnter={onHoverOn}
-                  onMouseLeave={onHoverOff}
-                  style={{
-                    color:          'var(--cream)',
-                    textDecoration: 'none',
-                    fontFamily:     'var(--sans)',
-                    fontWeight:     300,
-                    fontSize:       '0.78rem',
-                    letterSpacing:  '0.2em',
-                    textTransform:  'uppercase',
-                  }}
-                >
-                  {link}
+              <li
+                key={link.label}
+                style={{ position: 'relative' }}
+                onMouseEnter={() => { onHoverOn(); setHoveredLink(link.label) }}
+                onMouseLeave={() => { onHoverOff(); setHoveredLink(null) }}
+              >
+                <a href={link.href} className="nav-link" style={linkStyle}>
+                  {link.label}
                 </a>
+
+                {/* Dropdown */}
+                {link.children && hoveredLink === link.label && (
+                  <ul style={{
+                    position:        'absolute',
+                    top:             '100%',
+                    left:            '50%',
+                    transform:       'translateX(-50%)',
+                    listStyle:       'none',
+                    margin:          0,
+                    paddingTop:      '0.75rem',
+                    paddingBottom:   '0.5rem',
+                    background:      'rgba(10,9,8,0.97)',
+                    backdropFilter:  'blur(20px)',
+                    minWidth:        '140px',
+                    display:         'flex',
+                    flexDirection:   'column',
+                  }}>
+                    {link.children.map((child) => (
+                      <li key={child.label}>
+                        <a
+                          href={child.href}
+                          style={{
+                            display:        'block',
+                            padding:        '0.6rem 1.5rem',
+                            fontFamily:     'var(--sans)',
+                            fontWeight:     300,
+                            fontSize:       '0.72rem',
+                            letterSpacing:  '0.18em',
+                            textTransform:  'uppercase',
+                            color:          'var(--cream)',
+                            textDecoration: 'none',
+                            transition:     'color 0.2s',
+                            whiteSpace:     'nowrap',
+                          }}
+                          onMouseEnter={e => e.currentTarget.style.color = 'var(--gold)'}
+                          onMouseLeave={e => e.currentTarget.style.color = 'var(--cream)'}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
         )}
 
-       {/* Desktop: Book Now CTA */}
+        {/* Desktop: Book Now CTA */}
         {!isMobile && (
           <a
-            href="#contact"
-            className ="btn-primary"
+            href="/#contact"
+            className="btn-primary"
             onMouseEnter={onHoverOn}
             onMouseLeave={onHoverOff}
             style={{
@@ -128,7 +156,7 @@ export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
           </a>
         )}
 
-        {/* Mobile: hamburger icon */}
+        {/* Mobile: hamburger */}
         {isMobile && (
           <button
             className={`hamburger ${menuOpen ? 'is-open' : ''}`}
