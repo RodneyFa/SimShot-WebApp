@@ -12,7 +12,7 @@ export const NAV_LINKS = [
   { label: 'About', href: '/#about' },
   {
     label: 'Weddings',
-    href:  '/#gallery',
+    href:  '/#hero',
     children: [
       { label: 'Gallery',  href: '/#gallery'  },
       { label: 'Services', href: '/#services' },

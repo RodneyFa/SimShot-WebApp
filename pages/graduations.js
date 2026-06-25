@@ -43,73 +43,108 @@ export default function Graduations() {
 
       {/* Hero */}
       <section style={{
-        minHeight:      '100vh',
+        position:       'relative',
+        width:          '100%',
+        height:         '100svh',
+        minHeight:      600,
         display:        'flex',
-        flexDirection:  'column',
         alignItems:     'center',
         justifyContent: 'center',
-        textAlign:      'center',
-        padding:        isMobile ? '8rem 2rem 4rem' : '10rem 4rem 6rem',
-        background:     'var(--black)',
+        overflow:       'hidden',
       }}>
-        <p style={{
-          fontFamily:    'var(--sans)',
-          fontSize:      '0.7rem',
-          letterSpacing: '0.35em',
-          textTransform: 'uppercase',
-          color:         'var(--gold)',
-          marginBottom:  '1.5rem',
-        }}>
-          SimShot Photography
-        </p>
+        {/* Background image + gradient overlay */}
+        <div style={{ position: 'absolute', inset: 0 }}>
+          <img
+            src="/images/Graduations/Ayakan/A+C-5.webp"
+            alt=""
+            aria-hidden="true"
+            className="hero-bg-img"
+            style={{
+              width:          '100%',
+              height:         '100%',
+              objectFit:      'cover',
+              objectPosition: 'center 20%',
+              opacity:        0.6,
+            }}
+          />
+          <div style={{
+            position:   'absolute',
+            inset:      0,
+            background: 'linear-gradient(to bottom, rgba(10,9,8,0.25) 0%, rgba(10,9,8,0.05) 35%, rgba(10,9,8,0.8) 100%)',
+          }} />
+        </div>
 
-        <h1 style={{
-          fontFamily:   'var(--serif)',
-          fontWeight:   300,
-          lineHeight:   1.1,
-          color:        'var(--cream)',
-          fontSize:     isMobile ? '3rem' : '5.5rem',
-          marginBottom: '2rem',
+        {/* Text content */}
+        <div style={{
+          position:  'relative',
+          zIndex:    2,
+          textAlign: 'center',
+          padding:   '0 1.5rem',
+          width:     '100%',
         }}>
-          Graduation<br />
-          <em style={{ color: 'var(--gold)', fontStyle: 'italic' }}>Photography</em>
-        </h1>
+          <p style={{
+            fontFamily:    'var(--sans)',
+            fontWeight:    200,
+            fontSize:      '0.72rem',
+            letterSpacing: '0.4em',
+            textTransform: 'uppercase',
+            color:         'var(--gold)',
+            marginBottom:  '1.5rem',
+          }}>
+            SimShot Photography
+          </p>
 
-        <p style={{
-          fontFamily:    'var(--sans)',
-          fontWeight:    300,
-          fontSize:      isMobile ? '0.9rem' : '1rem',
-          letterSpacing: '0.05em',
-          color:         'rgba(245,238,224,0.65)',
-          maxWidth:      '560px',
-          lineHeight:    1.8,
-          marginBottom:  '3rem',
+          <h1 style={{
+            fontFamily:   'var(--serif)',
+            fontWeight:   300,
+            lineHeight:   0.92,
+            letterSpacing:'-0.02em',
+            color:        'var(--cream)',
+            fontSize:     'clamp(3.2rem, 11vw, 9rem)',
+            marginBottom: '2rem',
+          }}>
+            Graduation<br />
+            <em style={{ color: 'var(--gold-light)', fontStyle: 'italic' }}>Photography</em>
+          </h1>
+
+          <p style={{
+            fontFamily:    'var(--sans)',
+            fontWeight:    200,
+            fontSize:      'clamp(0.85rem, 2.5vw, 1rem)',
+            letterSpacing: '0.15em',
+            color:         'var(--cream)',
+          }}>
+            Years of dedication — captured forever
+          </p>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="hero-scroll" style={{
+          position:      'absolute',
+          bottom:        '2rem',
+          left:          '50%',
+          transform:     'translateX(-50%)',
+          display:       'flex',
+          flexDirection: 'column',
+          alignItems:    'center',
+          gap:           '0.7rem',
         }}>
-          Years of dedication, late nights, and hard work — all leading to this moment.
-          Let us capture the pride, the joy, and the milestone that defines the next chapter of your story.
-        </p>
-
-        <a
-          href="/#contact"
-          onMouseEnter={handleHoverOn}
-          onMouseLeave={handleHoverOff}
-          style={{
-            fontFamily:     'var(--sans)',
-            fontWeight:     300,
-            fontSize:       '0.78rem',
-            letterSpacing:  '0.2em',
-            textTransform:  'uppercase',
-            color:          'var(--gold)',
-            border:         '1px solid rgba(201,169,110,0.5)',
-            padding:        '0.9rem 2.5rem',
-            background:     'none',
-            textDecoration: 'none',
-            display:        'inline-block',
-            transition:     'all 0.3s',
-          }}
-        >
-          Book Your Session
-        </a>
+          <span style={{
+            fontFamily:    'var(--sans)',
+            fontWeight:    200,
+            fontSize:      '0.62rem',
+            letterSpacing: '0.3em',
+            textTransform: 'uppercase',
+            color:         'var(--muted)',
+          }}>
+            Scroll
+          </span>
+          <div className="scroll-line" style={{
+            width:      1,
+            height:     56,
+            background: 'linear-gradient(to bottom, var(--gold), transparent)',
+          }} />
+        </div>
       </section>
 
       {/* What We Offer */}
