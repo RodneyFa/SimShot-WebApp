@@ -80,7 +80,7 @@ export default function Gallery({ isMobile, onLightbox, onHoverOn, onHoverOff })
               <div
                 key={i}
                 className="gallery-item reveal"
-                onClick={() => onLightbox(item.src)}
+                onClick={() => onLightbox({ photos: GALLERY_ITEMS.map(g => g.src), index: i })}
                 onMouseEnter={onHoverOn}
                 onMouseLeave={onHoverOff}
                 style={{ gridColumn: item.gridColumn, gridRow: item.gridRow }}
@@ -101,7 +101,7 @@ export default function Gallery({ isMobile, onLightbox, onHoverOn, onHoverOff })
               <div
                 key={i}
                 className="gallery-item"
-                onClick={() => onLightbox(item.src)}
+                onClick={() => onLightbox({ photos: GALLERY_ITEMS.map(g => g.src), index: i })}
                 style={{
                   height:     i === 0 ? 280 : 195,
                   gridColumn: i === 0 ? '1 / -1' : 'auto',   // first item spans both columns

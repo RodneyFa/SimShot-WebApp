@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { NAV_LINKS, FOOTER }   from '../data/content'
+import { NAV_LINKS, FOOTER, BOOKING_URL } from '../data/content'
 import MobileMenu              from './MobileMenu'
 
 export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
@@ -18,7 +18,7 @@ export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
   }, [menuOpen])
 
   const navPadding = isMobile
-    ? (scrolled ? '1rem 1.5rem' : '1.4rem 1.5rem')
+    ? (scrolled ? '1rem 1.5rem 1rem 0.5rem' : '1.4rem 1.5rem 1.4rem 0.5rem')
     : (scrolled ? '1.2rem 4rem' : '2rem 4rem')
 
   const linkStyle = {
@@ -132,7 +132,7 @@ export default function Nav({ isMobile, onHoverOn, onHoverOff }) {
         {/* Desktop: Book Now CTA */}
         {!isMobile && (
           <a
-            href="/#contact"
+            href={BOOKING_URL}
             className="btn-primary"
             onMouseEnter={onHoverOn}
             onMouseLeave={onHoverOff}

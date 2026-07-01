@@ -7,15 +7,26 @@
  * ─────────────────────────────────────────────────────────────
  */
 
+// ── Booking ──────────────────────────────────────────────────
+export const BOOKING_URL = 'https://app.acuityscheduling.com/schedule.php?owner=39727046'
+
 // ── Navigation ───────────────────────────────────────────────
 export const NAV_LINKS = [
-  { label: 'About', href: '/#about' },
+  { label: 'Home', href: '/' },
+  {
+    label: 'About',
+    href:  '/weddings#about',
+    children: [
+      { label: 'Wedding',    href: '/weddings'    },
+      { label: 'Graduation', href: '/graduations' },
+    ],
+  },
   {
     label: 'Weddings',
-    href:  '/#hero',
+    href:  '/weddings',
     children: [
-      { label: 'Gallery',  href: '/#gallery'  },
-      { label: 'Services', href: '/#services' },
+      { label: 'Gallery',  href: '/weddings#gallery'  },
+      { label: 'Services', href: '/weddings#services' },
     ],
   },
   {
@@ -26,7 +37,7 @@ export const NAV_LINKS = [
       { label: 'Services',     href: '/graduations#services' },
     ],
   },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/weddings#contact' },
 ]
 
 // ── Hero ─────────────────────────────────────────────────────
@@ -119,21 +130,127 @@ export const CONTACT = {
   formFields: ['Your Name', 'Email Address', 'Wedding Date'],
 }
 
+// ── Graduation Services ───────────────────────────────────
+export const GRADUATION_SERVICES = [
+  {
+    name:  'Signature',
+    desc:  'A classic graduation portrait session designed to celebrate your achievement with timeless images.',
+    price: '£200',
+    features: [
+      'Graduation Portrait Session (Before or After Your Ceremony)',
+      'Private Online Gallery',
+      '1 Location',
+      'Complimentary Consultation',
+      'Personalised Shoot Planning',
+      '5 Fully Edited Photos',
+      '2-hour Shoot',
+      'High Resolution Images for Printing or Posting',
+      'Delivery within 14 Days',
+      'Family and friends are welcome for Group photos',
+      'Professional posing direction & location guidance',
+    ],
+  },
+  {
+    name:  'Prestige',
+    desc:  'Ideal for graduates wanting a more personalised shoot with greater flexibility and creative freedom.',
+    price: '£350',
+    features: [
+      'Graduation Portrait Session (Before or After Your Ceremony)',
+      'Private Online Gallery',
+      '2 Locations + 2 Outfit Changes',
+      'Complimentary Consultation',
+      'Personalised Shoot Planning',
+      '10 Fully Edited Photos',
+      '4-hour Shoot',
+      'High Resolution Images for Printing or Posting',
+      'Delivery within 7 Days',
+      'Family and friends are welcome for Group photos',
+      'Professional posing direction & location guidance',
+    ],
+  },
+  {
+    name:  'Elite',
+    desc:  'Our most exclusive graduation experience, offering complete creative freedom with no time limits.',
+    price: '£500',
+    features: [
+      'Graduation Portrait Session (Before or After Your Ceremony)',
+      'Private Online Gallery',
+      '3 Locations + Unlimited Outfit Changes',
+      'Complimentary Consultation',
+      'Personalised Shoot Planning',
+      '20 Premium Retouched Images',
+      'Unlimited Session Time',
+      'High Resolution Images for Printing or Posting',
+      'Delivery within 5-7 Days',
+      'Family and friends welcome for Group photos',
+      'Professional posing direction & location guidance',
+    ],
+  },
+]
+
 // ── Graduations Testimonials ─────────────────────────────
 export const GRADUATIONS_TESTIMONIALS = [
   {
     name:   'Ayakan',
-    quote:  'I booked SimShot Photography for my graduation portraits, and I couldn\'t be happier with the entire experience. SimShot was highly professional. He arrived on time, fully prepared, and equipped with high-end gear. He made the session very comfortable and guided me through poses effortlessly. The photos turned out stunning and were delivered within just a few days. I would 100% recommend SimShot Photography and will definitely be booking again in the future.',
+    quote:  'The Photographer is a real professional ! The atmosphere is nice during the photoshoot and Simba will help you with the poses and  background !',
     photos: [
-      '/images/Graduations/Ayakan/A+C-5.webp',
-      '/images/Graduations/Ayakan/A+C-6.webp',
-      '/images/Graduations/Ayakan/A+C-7.webp',
-      '/images/Graduations/Ayakan/A+C-12.webp',
+      '/images/Graduations/Ayakan/A-1.webp',
+      '/images/Graduations/Ayakan/A-2.webp',
+      '/images/Graduations/Ayakan/A-3.webp',
+      '/images/Graduations/Ayakan/A-4.webp',
+      '/images/Graduations/Ayakan/A-5.webp',
+      '/images/Graduations/Ayakan/A-6.webp',
+      '/images/Graduations/Ayakan/A-7.webp',
+      '/images/Graduations/Ayakan/A-8.webp',
+      '/images/Graduations/Ayakan/A-10.webp',
+      '/images/Graduations/Ayakan/A-11.webp',
+      '/images/Graduations/Ayakan/A-12.webp',
+      '/images/Graduations/Ayakan/A-14.webp',
+    ],
+  },
+  {
+    name:   'Simi',
+    quote:  'Simba was really friendly and walked me through all the poses and ideas he had for this shoot. Really enjoyed the creativity put into this shoot. I was able to express my own ideas also and the things that I thought worked and didn\'t work. All the photos came out lovely. Overall enjoyed my time!',
+    photos: [
+      '/images/Graduations/Simi/Simi-2.webp',
+      '/images/Graduations/Simi/Simi-5.webp',
+      '/images/Graduations/Simi/Simi-7.webp',
+      '/images/Graduations/Simi/Simi-10.webp',
+      '/images/Graduations/Simi/Simi-11.webp',
+      '/images/Graduations/Simi/Simi-12.webp',
+      '/images/Graduations/Simi/Simi-13.webp',
+      '/images/Graduations/Simi/Simi-17.webp',
+      '/images/Graduations/Simi/Simi-18.webp',
+      '/images/Graduations/Simi/Simi-21.webp',
+      '/images/Graduations/Simi/Simi-22.webp',
+      '/images/Graduations/Simi/Simi-25.webp',
+      '/images/Graduations/Simi/Simi-26.webp',
+      '/images/Graduations/Simi/Simi-27.webp',
+      '/images/Graduations/Simi/Simi-30.webp',
+      '/images/Graduations/Simi/Simi-31.webp',
+    ],
+  },
+  {
+    name:   'Joshua',
+    quote:  'Totally professional with stunning pics. I totally recommend Simshot Photography',
+    photos: [
+      '/images/Graduations/Joshua/Josh-1.webp',
+      '/images/Graduations/Joshua/Josh-2.webp',
+      '/images/Graduations/Joshua/Josh-3.webp',
+      '/images/Graduations/Joshua/Josh-5.webp',
+      '/images/Graduations/Joshua/Josh-6.webp',
+      '/images/Graduations/Joshua/Josh-7.webp',
+      '/images/Graduations/Joshua/Josh-10.webp',
+      '/images/Graduations/Joshua/Josh-11.webp',
+      '/images/Graduations/Joshua/Josh-12.webp',
+      '/images/Graduations/Joshua/Josh-13.webp',
+      '/images/Graduations/Joshua/Josh-15.webp',
+      '/images/Graduations/Joshua/Josh-25.webp',
     ],
   },
   {
     name:   'Chidera',
-    quote:  'Working with SimShot Photography was a great experience. During the entire session, I enjoyed a high level of professionalism, good communication with the entire team, attention to detail, and high-quality pictures which created wonderful memories. I was comfortable and enjoyed working with SimShot Photography — they truly provided me with great memories. Highly recommended.',
+    quote:  'The shooting experience on the day was fantastic. Sim Shot really was intentional with capturing the best angles and using the perfect backgrounds around Campus, they went through various poses with me professionally, and ofcourse captured some poses I had in mind too. Overall, it was a fun experience and I highly recommend their services!',
     photos: [
       '/images/Graduations/Chidera/A+C-1.webp',
       '/images/Graduations/Chidera/A+C-2.webp',
