@@ -19,23 +19,27 @@ import { useEffect } from 'react'
 
 export default function useReveal() {
   useEffect(() => {
+    const elements = Array.from(document.querySelectorAll('.reveal'))
+
+    const reveal = (el) => el.classList.add('is-visible')
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-          }
+          if (entry.isIntersecting) reveal(entry.target)
         })
       },
-      {
-        threshold:  0.08,
-        rootMargin: '0px 0px -40px 0px',
-      }
+      { threshold: 0.05 }
     )
 
-    // Observe every .reveal element currently in the DOM
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+    elements.forEach((el) => observer.observe(el))
 
-    return () => observer.disconnect()
+    // Fallback: force all elements visible after 2s in case observer doesn't fire on mobile
+    const fallback = setTimeout(() => elements.forEach(reveal), 2000)
+
+    return () => {
+      observer.disconnect()
+      clearTimeout(fallback)
+    }
   }, [])
 }

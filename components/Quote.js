@@ -41,11 +41,11 @@ export default function Quote({ isMobile }) {
           "
         </div>
 
-        <blockquote className="reveal reveal-delay-1" style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 'clamp(1.4rem, 3vw, 2.6rem)', fontWeight: 300, lineHeight: 1.45, color: 'var(--ivory)' }}>
+        <blockquote className="reveal reveal-delay-1" style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', fontWeight: 300, lineHeight: 1.45, color: 'var(--ivory)' }}>
           {QUOTE.text}
         </blockquote>
 
-        <cite className="reveal reveal-delay-2" style={{ display: 'block', fontFamily: 'var(--sans)', fontWeight: 200, fontSize: '0.7rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--gold)', marginTop: '2rem', fontStyle: 'normal' }}>
+        <cite className="reveal reveal-delay-2" style={{ display: 'block', fontFamily: 'var(--sans)', fontWeight: 200, fontSize: '0.95rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--gold)', marginTop: '2rem', fontStyle: 'normal' }}>
           — {QUOTE.attribution}
         </cite>
 

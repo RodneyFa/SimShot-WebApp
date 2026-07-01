@@ -124,7 +124,6 @@ export const CONTACT = {
   intro:   'Every wedding is a new story waiting to be told. Share your vision and let\'s craft something extraordinary together.',
   details: [
     { label: 'Email', value: 'simshot93@gmail.com' },
-    { label: 'Phone', value: '+44 (0) 77105 306 58'         },
     { label: 'Based', value: 'Leicester, United Kingdom'     },
   ],
   formFields: ['Your Name', 'Email Address', 'Wedding Date'],
