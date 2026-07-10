@@ -150,7 +150,6 @@ export default function Contact({ isMobile, onHoverOn, onHoverOff }) {
       )
 
       setStatus('success')
-      // Reset form fields after successful send
       setFields({ name: '', email: '', weddingDate: '', message: '' })
 
     } catch (err) {

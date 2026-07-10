@@ -8,7 +8,7 @@
  */
 
 // ── Booking ──────────────────────────────────────────────────
-export const BOOKING_URL = 'https://app.acuityscheduling.com/schedule.php?owner=39727046'
+export const BOOKING_URL = '/booking'
 
 // ── Navigation ───────────────────────────────────────────────
 export const NAV_LINKS = [
@@ -95,18 +95,46 @@ export const SERVICES = [
     name:  'The Essentials',
     desc:  '6 hours of coverage, one photographer, fully edited digital gallery of 400+ images, online delivery within 4 weeks.',
     price: 'From £599',
+    features: [
+      '6 Hours of Coverage',
+      'One Photographer',
+      '400+ Fully Edited Digital Images',
+      'Private Online Gallery',
+      'Online Delivery within 4 Weeks',
+      'Complimentary Consultation',
+    ],
   },
   {
     num:   '02',
     name:  'The Signature',
-    desc:  'Full day coverage up to 10 hours, engagement & bridal sessions,  700+ edited images, premium USB delivery.',
+    desc:  'Full day coverage up to 10 hours, engagement & bridal sessions, 700+ edited images, premium USB delivery.',
     price: 'From £899',
+    features: [
+      'Full Day Coverage (up to 10 Hours)',
+      'One Photographer',
+      'Engagement & Bridal Sessions',
+      '700+ Fully Edited Digital Images',
+      'Premium USB Delivery',
+      'Private Online Gallery',
+      'Online Delivery within 3 Weeks',
+      'Complimentary Consultation',
+    ],
   },
   {
     num:   '03',
     name:  'The Bespoke',
-    desc:  'Unlimited coverage, second shooter, engagement & bridal sessions, fine art prints, luxury album',
+    desc:  'Unlimited coverage, second shooter, engagement & bridal sessions, fine art prints, luxury album.',
     price: 'From £1,500',
+    features: [
+      'Unlimited Coverage',
+      'Second Shooter',
+      'Engagement & Bridal Sessions',
+      'Fine Art Prints',
+      'Luxury Wedding Album',
+      'Private Online Gallery',
+      'Priority Delivery',
+      'Complimentary Consultation & Planning Session',
+    ],
   },
 ]
 
