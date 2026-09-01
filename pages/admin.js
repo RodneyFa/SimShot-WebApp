@@ -1,10 +1,10 @@
 import Head from 'next/head'
 import { useState, useEffect, useCallback } from 'react'
 import { collection, getDocs, doc, updateDoc, addDoc, deleteDoc, query, orderBy, serverTimestamp } from 'firebase/firestore'
+import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth'
 import emailjs from '@emailjs/browser'
-import { db } from '../lib/firebase'
+import { db, auth } from '../lib/firebase'
 
-const ADMIN_PASSWORD    = 'Purple132'
 const EMAILJS_SERVICE_ID = 'service_t12nmb3'
 const EMAILJS_PUBLIC_KEY = 'Qm5Gnh8I1BkGRMIwD'
 
@@ -75,8 +75,11 @@ const TRANSITIONS = {
 
 export default function Admin() {
   const [authed,      setAuthed]      = useState(false)
+  const [authChecked, setAuthChecked] = useState(false)
+  const [email,       setEmail]       = useState('')
   const [password,    setPassword]    = useState('')
   const [loginError,  setLoginError]  = useState('')
+  const [loggingIn,   setLoggingIn]   = useState(false)
   const [tab,         setTab]         = useState('bookings')
   const [bookings,    setBookings]    = useState([])
   const [slots,       setSlots]       = useState([])
@@ -91,8 +94,15 @@ export default function Admin() {
     const check = () => setIsMobile(window.innerWidth < 768)
     check()
     window.addEventListener('resize', check)
-    if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('simshot_admin') === 'true') setAuthed(true)
     return () => window.removeEventListener('resize', check)
+  }, [])
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, user => {
+      setAuthed(!!user)
+      setAuthChecked(true)
+    })
+    return unsub
   }, [])
 
   const fetchBookings = useCallback(async () => {
@@ -117,14 +127,18 @@ export default function Admin() {
     if (authed) { fetchBookings(); fetchSlots() }
   }, [authed, fetchBookings, fetchSlots])
 
-  const handleLogin = () => {
-    if (password === ADMIN_PASSWORD) {
-      sessionStorage.setItem('simshot_admin', 'true')
-      setAuthed(true)
-    } else {
-      setLoginError('Incorrect password')
+  const handleLogin = async () => {
+    setLoginError('')
+    setLoggingIn(true)
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password)
+    } catch (e) {
+      setLoginError('Incorrect email or password')
     }
+    setLoggingIn(false)
   }
+
+  const handleLogout = () => signOut(auth)
 
   const handleStatusChange = async (booking, newStatus) => {
     try {
@@ -176,6 +190,9 @@ export default function Admin() {
 
   // ── Login screen ──────────────────────────────────────────────
   if (!authed) {
+    if (!authChecked) {
+      return <div style={{ background: 'var(--black)', minHeight: '100vh' }} />
+    }
     return (
       <div style={{ background: 'var(--black)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ width: 320, textAlign: 'center' }}>
@@ -184,15 +201,21 @@ export default function Admin() {
             SimShot Photography
           </div>
           <input
-            type="password" value={password} placeholder="Enter password"
+            type="email" value={email} placeholder="Email"
+            onChange={e => { setEmail(e.target.value); setLoginError('') }}
+            onKeyDown={e => e.key === 'Enter' && handleLogin()}
+            style={{ width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.2)', color: 'var(--ivory)', fontFamily: 'var(--sans)', fontSize: '0.9rem', padding: '0.6rem 0', outline: 'none', textAlign: 'center', marginBottom: '1rem' }}
+          />
+          <input
+            type="password" value={password} placeholder="Password"
             onChange={e => { setPassword(e.target.value); setLoginError('') }}
             onKeyDown={e => e.key === 'Enter' && handleLogin()}
             style={{ width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.2)', color: 'var(--ivory)', fontFamily: 'var(--sans)', fontSize: '0.9rem', padding: '0.6rem 0', outline: 'none', textAlign: 'center', marginBottom: loginError ? '0.75rem' : '1.75rem' }}
           />
           {loginError && <div style={{ fontFamily: 'var(--sans)', fontSize: '0.72rem', color: '#e87070', marginBottom: '1rem' }}>{loginError}</div>}
-          <button onClick={handleLogin}
-            style={{ fontFamily: 'var(--sans)', fontWeight: 300, fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', border: '1px solid rgba(201,169,110,0.5)', padding: '0.9rem 2.5rem', background: 'none', cursor: 'pointer' }}>
-            Login
+          <button onClick={handleLogin} disabled={loggingIn}
+            style={{ fontFamily: 'var(--sans)', fontWeight: 300, fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', border: '1px solid rgba(201,169,110,0.5)', padding: '0.9rem 2.5rem', background: 'none', cursor: 'pointer', opacity: loggingIn ? 0.5 : 1 }}>
+            {loggingIn ? 'Signing in...' : 'Login'}
           </button>
         </div>
       </div>
@@ -208,7 +231,7 @@ export default function Admin() {
         {/* Top bar */}
         <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '1rem 2rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ fontFamily: 'var(--serif)', fontSize: '1.3rem', color: 'var(--ivory)' }}>SimShot <span style={{ color: 'var(--gold)' }}>Admin</span></div>
-          <button onClick={() => { sessionStorage.removeItem('simshot_admin'); setAuthed(false) }}
+          <button onClick={handleLogout}
             style={{ fontFamily: 'var(--sans)', fontWeight: 200, fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--muted)', background: 'none', border: 'none', cursor: 'pointer' }}>
             Logout
           </button>
